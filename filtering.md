@@ -1,0 +1,2 @@
+I explored many different ways of filtering ADC results from the Arduino, covering exponential, oversampling, Butterworth etc.
+Not really (or not yet) Posit related, so I'll complete this later, or maybe even in another repository.
