@@ -2,9 +2,15 @@ Welcome to the Posit wiki!
 
 I was just wondering where to put all my raves and ideas on Posit and associated stuff, and obviously, the Wiki is the place !
 
-I only discovered Posits recently (end of July), and I found this a quite exciting idea, since the Arduino (8-bit AVR, not the various 32-bit architectures) is not particularly efficient when handling 4-bytes floats. 
+I only discovered Posits recently (end of July), and I found this a quite exciting idea, since the Arduino (8-bit AVR, not the various 32-bit architectures) is not particularly efficient when handling 4-byte floats. 
 
 ## Genesis of the interest
-In my old home original project (not on GitHub), I used [panstamps](https://github.com/panStamp/arduino_avr) to manage a domestic heating system combining a heat pump and solar panels. One of the issues was the ADC precision and variability of the ATmega328p for the temperature sensors. Another was the hour-long delay between the heating phase and the ambient temperature. So I tried several [filtering](filtering) and extrapolation strategies using fixed point arithmetic.
+In my original home project (not on GitHub), started in 2013, I used [panstamps](https://github.com/panStamp/arduino_avr) to manage a domestic floor heating system combining a heat pump and solar panels. One of the issues was the limited precision and variability of the ATmega328p ADC used for the temperature sensors (NI1000 resistors with long cables). Another issue was the hour-long delay between starting or stopping the floor heating and the impact on ambient temperature, which was additionally impacted by natural solar radiation through the windows. So I tried several [filtering](filtering) and extrapolation strategies using fixed-point arithmetic. I may make those into a public Arduino library on GitHub as well ... some day.
+ 
+Today, I intend to move to [reinforcement learning strategies](https://michaeloneill.github.io/RL-tutorial.html), since the filtering and extrapolation never delivered an optimum strategy for comfort and consumption. On top of that, auto-consumption of photovoltaic-generated electricity will be required in a few years. Posit numbers may be a solution to avoid using too much memory.
 
-Now, several years later, I want to move to [reinforcement learning strategies](https://michaeloneill.github.io/RL-tutorial.html), since the filtering and extrapolation never delivered an optimum strategy for comfort and consumption. On top of that, auto-consumption of photovoltaic generated electricity will be require in a few years. Posit numbers may be a solution to avoid using too much memory.
+## Some links of interest that I may or may not investigate
+- [Recursive Least Squares for Linear Contextual Bandits](https://medium.com/expedia-group-tech/recursive-least-squares-for-linear-contextual-bandits-8ac7fd93b398), Parfenov, 2020
+- [Multi-Step Reinforcement Learning: A Unifying Algorithm](https://arxiv.org/pdf/1703.01327), Asis et al., 2018
+- [Contextual Multi-Armed Bandit Problems in Reinforcement Learning](https://hackernoon.com/contextual-multi-armed-bandit-problems-in-reinforcement-learning), Shkulov, 2023
+- [GenRL easy implementations in Python : Tutorials](https://genrl.readthedocs.io/en/latest/usage/tutorials/index.html)
