@@ -5,10 +5,10 @@ The purpose is definitely not to duplicate the issues here, but rather to illust
 
 ### Rounding towards zero is not appropriate
 
-I may expand later, but it's probably obvious to you that 10 - 0.001 shouldn't be 9 (or 8). But as stated in teh design goals and non-goals, I don't intend to start handling G,R and S bits for all operations. Finding a nice compromise is 
+I may expand later, but it's probably obvious to you that 10 - 0.001 shouldn't be 9 (or 8). But as stated in the design goals and non-goals, I don't intend to start bloating the code like suggested in [Posits: The good, the bad and the ugly](https://people.eecs.berkeley.edu/~demmel/ma221_Fall20/Dinechin_etal_2019.pdf). Even handling G,R and S bits for all operations is too complex. Finding a nice compromise is however on the list of wishes. Simply "rounding up when the next bit after lsb is one" is the first candidate that pops to mind. 
 
 ### Lack of convergence for Sqrt
-Well here we are, this is also an issue. But while the issue will likely disappear, maybe it is worth keeping here some of the ideas that I went through while trying to solve the issue (preferably in some elegant way)
+Well here we are, this is also an issue. But while the issue will likely disappear, maybe it is worth keeping here some of the ideas that I went through while trying to solve the issue (preferably in some elegant way).
 
 I added the Posit8 and Posit16 sqrt functions (along with next and prior) to the library, and I realised that for some "mid-range" numbers, Newton-Raphson doesn't converge. This may point to a real need to consider either a refined NR or a better rounding process : 
 At first I tried to adopt a standard NR algorithm : approximation of square root is number /2 (above 1) and *2 (below one), done by shifting up the internal value (VERY efficient !), and then refine by NR : approx = (approx + N/approx) /2
