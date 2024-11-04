@@ -10,7 +10,10 @@ In my original home project (not on GitHub), started in 2013, I used [panstamps]
 Today, I intend to move to [reinforcement learning strategies](https://michaeloneill.github.io/RL-tutorial.html), since the filtering and extrapolation never delivered an optimum strategy for comfort and consumption. On top of that, auto-consumption of photovoltaic-generated electricity will be required in a few years. Posit numbers may be a solution to avoid using too much memory.
 
 ## Some links of interest that I may or may not investigate
+### on Posits
 - [Comparing range and precision of IEEE and posit](https://www.johndcook.com/blog/2018/04/14/ieee-vs-posit/), John D. Cook's blog, 14/04/2018
+- [Posits: the good, the bad and the ugly.](https://people.eecs.berkeley.edu/~demmel/ma221_Fall20/Dinechin_etal_2019.pdf), Florent de Dinechin et al., 2019
+### on Reinforcement Learning
 - [Recursive Least Squares for Linear Contextual Bandits](https://medium.com/expedia-group-tech/recursive-least-squares-for-linear-contextual-bandits-8ac7fd93b398), Parfenov, 2020
 - [Multi-Step Reinforcement Learning: A Unifying Algorithm](https://arxiv.org/pdf/1703.01327), Asis et al., 2018
 - [Contextual Multi-Armed Bandit Problems in Reinforcement Learning](https://hackernoon.com/contextual-multi-armed-bandit-problems-in-reinforcement-learning), Shkulov, 2023
