@@ -1,3 +1,12 @@
+## Why RL
+
+There are three categories of ML algorithms : supervised, unsupervised and reinforcement. 
+While supervised and unsupervised learning can be useful for big data stuff, I believe that IoT applications on embedded systems will solely use RL, because it's the only category that adapts itself to the environment, considering that the future will be different from the past. 
+
+## Generic RL
+
+There are several algorithms in RL, and lots of differences between those, but probably the way to start is with a kind of "generic MDP" (Markov Decision Process), that follows a policy to control a state machine by performing some actions in function of the expected reward. 
+
 ### Links
 - [Reinforcement learning strategies](https://michaeloneill.github.io/RL-tutorial.html)
 - [Recursive Least Squares for Linear Contextual Bandits](https://medium.com/expedia-group-tech/recursive-least-squares-for-linear-contextual-bandits-8ac7fd93b398), Parfenov, 2020
