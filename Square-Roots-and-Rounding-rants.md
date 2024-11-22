@@ -16,9 +16,28 @@ At first I tried to adopt a standard NR algorithm : approximation of square root
 My first take was to do 2 iterations for Posit8 and 5 for Posit16. But I realised it may not be enough, so I migrated to a for loop including detection of equality between two successive approximations. And guess what ? Sqrt(Posit8(100)) does not converge (it oscillates between 10 and 8). Quick and dirty fix is to set max NR passes to uneven, which delivers the right answer. But a better solution is required !
 
 So I asked my friend [ChatGPT](https://chatgpt.com) and he didn't help a lot in itself, but allowed me to think of how I could make the solution smarter. The first approximation is not bad, and really simple, but the Newton-Raphson arithmetic is crazy, it uses Posit addition, multiplication and division (each time converting back and forth from Posit to split exponent and mantissa, and each time rounding. So I turned to [Wikipedia](https://en.wikipedia.org/wiki/Square_root), and I found that it also had a page with Newton Raphson, called here [Heron's method](https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Heron's_method), and proposing **(.5 + mantissa/2) * 2<sup>n</sup>** as first approximation with a mantissa between 0.1<sub>BIN</sub> and 10<sub>BIN</sub> and an even exponent (2<sup>2n</sup>). Now **that** looks better.
->
+
 Since Newton Raphson should double the number of correct digits at each iteration, and Posit8 is in dire need of more precision, I also decided to first implement the algorithm for Posit16, and to use casting for Posit8.
- 
+
+### New algorithm for Posit16 square root
+
 Three weeks later, the algorithm is in the library and working with good precision for several numbers, using separate calculations for exponent and mantissa : as shown above, finding the exponent is trivial : ** exponent(root) = exponent(square) / 2**. Calculations for the mantissa are much more tricky : we need to find a good first approximation, and then iterate Newton-Raphson.
 - A first approximation is given by **mantissa<sub>root</sub> / 2** for even exponents of the square. If the exponent is uneven, we add 0x8000 to the (unsigned) root mantissa approximation.
-- The formula for NR is **root<sub>n+1</sub> = ( root<sub>n</sub> + square / root<sub>n</sub>) /2**. This makes sense since both terms are approximations of the root. However, the fixed point of the mantissa gets in the way, as **mantissa <sub>square</sub> / mantissa <sub>root</sub> == 0**, and the sum of the two terms (with leasing one) overflows the uint16_t. So my crazy idea then was to consider mantissas without leasing one (like used in the [Wikipedia page]().
+- The formula for NR is **root<sub>n+1</sub> = (root<sub>n</sub> + square / root<sub>n</sub>) /2**. This makes sense since both terms are approximations of the root. However, the [fixed point](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) nature of the mantissa gets in the way, as **mantissa <sub>square</sub> / mantissa <sub>root</sub> = 0**, and the sum of the two terms (with leasing one) overflows the uint16_t. 
+
+So my crazy idea then was to consider mantissas without leasing one (like coded in the Posit) and shift the numbers to the right. In addition, I derived a modified version of the NR equation based on a substitution of (1+mantissa) (see below). Finally, I added a special "fractional division" routine that calculates 0.zzz = 0.xxx/0.yyy (with x<y).
+
+> **1 + mantissa<sub>n+1</sub> = (1 + mantissa<sub>n</sub> + ((1 + mantissa<sub>square</sub>) / (1 + mantissa<sub>n</sub>))) /2** 
+>
+> **1 + mantissa<sub>n+1</sub> = ((1 + mantissa<sub>n</sub>)<sup>2</sup> + (1 + mantissa<sub>square</sub>) / (1 + mantissa<sub>n</sub>)) /2**
+>
+> **1 + mantissa<sub>n+1</sub> = (1 + 2 * mantissa<sub>n</sub> + mantissa<sub>n</sub><sup>2</sup> + 1 + mantissa<sub>square</sub>) / (1 + mantissa<sub>n</sub>) /2**
+>
+> **1 + mantissa<sub>n+1</sub> = (2 + 2 * mantissa<sub>n</sub> + mantissa<sub>n</sub><sup>2</sup> + mantissa<sub>square</sub>) / (2 + 2 * mantissa<sub>n</sub>)**
+>
+> **1 + mantissa<sub>n+1</sub> = 1 + (mantissa<sub>n</sub> * (1 + mantissa<sub>n</sub>) + mantissa<sub>square</sub> - mantissa<sub>n</sub>) / (1 + mantissa<sub>n</sub>) /2**
+>
+> **mantissa<sub>n+1</sub> = (mantissa<sub>n</sub> * (1 + mantissa<sub>n</sub>) + mantissa<sub>square</sub> - mantissa<sub>n</sub>) / (1 + mantissa<sub>n</sub>) /2**
+>
+> **mantissa<sub>n+1</sub> = (mantissa<sub>n</sub> + (mantissa<sub>square</sub> - mantissa<sub>n</sub>) / (1 + mantissa<sub>n</sub>)) /2**
+>
