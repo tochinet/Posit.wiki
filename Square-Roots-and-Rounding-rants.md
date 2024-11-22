@@ -25,7 +25,7 @@ Three weeks later, the algorithm is in the library and working with good precisi
 - A first approximation is given by **mantissa<sub>root</sub> / 2** for even exponents of the square. If the exponent is uneven, we add 0x8000 to the (unsigned) root mantissa approximation.
 - The formula for NR is **root<sub>n+1</sub> = (root<sub>n</sub> + square / root<sub>n</sub>) /2**. This makes sense since both terms are approximations of the root. However, the [fixed point](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) nature of the mantissa gets in the way, as **mantissa <sub>square</sub> / mantissa <sub>root</sub> = 0**, and the sum of the two terms (with leasing one) overflows the uint16_t. 
 
-So my crazy idea then was to consider mantissas without leasing one (like coded in the Posit) and shift the numbers to the right. In addition, I derived a modified version of the NR equation based on a substitution of (1+mantissa) (see below). Finally, I added a special "fractional division" routine that calculates 0.zzz = 0.xxx/0.yyy (with x<y).
+So my crazy idea then was to consider mantissas without leasing one (like coded in the Posit) and shift the numbers to the right. In addition, I derived a modified version of the NR equation based on a substitution of (1+mantissa) :
 
 > **1 + mantissa<sub>n+1</sub> = (1 + mantissa<sub>n</sub> + ((1 + mantissa<sub>square</sub>) / (1 + mantissa<sub>n</sub>))) /2** 
 >
@@ -40,4 +40,7 @@ So my crazy idea then was to consider mantissas without leasing one (like coded 
 > **mantissa<sub>n+1</sub> = (mantissa<sub>n</sub> * (1 + mantissa<sub>n</sub>) + mantissa<sub>square</sub> - mantissa<sub>n</sub>) / (1 + mantissa<sub>n</sub>) /2**
 >
 > **mantissa<sub>n+1</sub> = (mantissa<sub>n</sub> + (mantissa<sub>square</sub> - mantissa<sub>n</sub>) / (1 + mantissa<sub>n</sub>)) /2**
->
+
+Finally, I added a special "fractional division" routine that calculates 0.zzz = 0.xxx/0.yyy (with x<y).
+
+
