@@ -12,3 +12,4 @@ Today, I intend to move to [reinforcement learning](https://github.com/tochinet/
 ## Some links on Posits
 - [Comparing range and precision of IEEE and posit](https://www.johndcook.com/blog/2018/04/14/ieee-vs-posit/), John D. Cook's blog, 14/04/2018
 - [Posits: the good, the bad and the ugly.](https://people.eecs.berkeley.edu/~demmel/ma221_Fall20/Dinechin_etal_2019.pdf), Florent de Dinechin et al., 2019
+- [Visualisation of small Posit sizes on a circle](https://github.com/stillwater-sc/universal/blob/main/docs/posit-refinement-viz.md)
