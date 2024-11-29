@@ -14,6 +14,6 @@ There are several algorithms in RL, and lots of differences between those, but p
 - [Contextual Multi-Armed Bandit Problems in Reinforcement Learning](https://hackernoon.com/contextual-multi-armed-bandit-problems-in-reinforcement-learning), Shkulov, 2023
 - [GenRL easy implementations in Python : Tutorials](https://genrl.readthedocs.io/en/latest/usage/tutorials/index.html)
 - [Bayesian Reinforcement Learning: A Survey](https://arxiv.org/pdf/1609.04436), Mohammad Ghavamzadeh et al., 2016
+- [A survey of inverse reinforcement learning](https://link.springer.com/content/pdf/10.1007/s10462-021-10108-x.pdf), Stephen Adams, Tyler Cody and Peter A. Beling, 2022, Springer, or the [similar article published by Elsevier](https://www.sciencedirect.com/science/article/abs/pii/S0004370221000515), Saurabh Arora and Prashant Doshi, 2021, consider the task of predicting the rewards instead of finding the policy that maximise these. 
 - [RL upside down](https://glouppe.github.io/info8004-advanced-machine-learning/pdf/msabatelli-rl-upsidedown.pdf), Matthia Sabatelli, 2021
-  <br/>This presentation focuses on a new way to define rewards. It proposes to predict the rewards instead of maximising the policy. 
-- [A survey of inverse reinforcement learning](https://link.springer.com/content/pdf/10.1007/s10462-021-10108-x.pdf), Stephen Adams, Tyler Cody and Peter A. Beling, 2022, Springer, or the [similar article published by Elsevier](https://www.sciencedirect.com/science/article/abs/pii/S0004370221000515), Saurabh Arora and Prashant Doshi, 2021, also consider the task of predicting the rewards. 
+  <br/>This presentation focuses on a new way to define rewards. It proposes to _map_ the rewards to the actions instead of predicting them. 
