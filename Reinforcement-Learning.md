@@ -5,7 +5,11 @@ While supervised and unsupervised learning can be useful for big data stuff, I b
 
 ## Generic RL
 
-There are several algorithms in RL, and lots of differences between those, but probably the way to start is with a kind of "generic MDP" (Markov Decision Process), that follows a policy to control a state machine by performing some actions in function of the expected reward. 
+There are several algorithms in RL, and lots of differences between those, but probably the way to start is with a kind of "generic MDP" (Markov Decision Process), that follows and optimises a policy to control a state machine by performing some actions in function of the expected reward. Then SARSA
+
+## Inverse RL
+
+In generic RL, the reward function is considered as a short description of the task. But often, is it not obvious to define the reward function. Inverse RL, that also has variants, aims at optimising the reward function based on several policies and/or trajectories or episodes provided by an expert a.k.a. teacher.
 
 ### Interesting RL Links
 - [Reinforcement learning strategies](https://michaeloneill.github.io/RL-tutorial.html)
