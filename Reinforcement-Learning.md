@@ -5,7 +5,7 @@ While supervised and unsupervised learning can be useful for big data stuff, I b
 
 ## Generic RL
 
-There are several algorithms in RL, and lots of differences between those, but probably the way to start is with a kind of "generic MDP" (Markov Decision Process), that follows and optimises a policy to control a state machine by performing some actions in function of the expected reward. Then SARSA
+There are several algorithms in RL, and lots of differences between those, but probably the way to start is with a kind of "generic MDP" (Markov Decision Process), that follows and optimises a policy to control a state machine by performing some actions in function of the expected reward. 
 
 ## Inverse RL
 
