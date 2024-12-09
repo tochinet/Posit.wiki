@@ -21,7 +21,7 @@ Since Newton Raphson should double the number of correct digits at each iteratio
 
 ### New algorithm for Posit16 square root
 
-Three weeks later, the algorithm is in the library and working with good precision for several numbers, using separate calculations for exponent and mantissa : as shown above, finding the exponent is trivial : ** exponent(root) = exponent(square) / 2**. Calculations for the mantissa are much more tricky : we need to find a good first approximation, and then iterate Newton-Raphson.
+Three weeks later, the algorithm is in the library and working with good precision for several numbers, using separate calculations for exponent and mantissa : as shown above, finding the exponent is trivial : **exponent(root) = exponent(square) / 2**. Calculations for the mantissa are much more tricky : we need to find a good first approximation, and then iterate Newton-Raphson.
 - A first approximation is given by **mantissa<sub>root</sub> / 2** for even exponents of the square. If the exponent is uneven, we add 0x8000 to the (unsigned) root mantissa approximation.
 - The formula for NR is **root<sub>n+1</sub> = (root<sub>n</sub> + square / root<sub>n</sub>) /2**. This makes sense since both terms are approximations of the root. However, the [fixed point](https://en.wikipedia.org/wiki/Fixed-point_arithmetic) nature of the mantissa gets in the way, as **mantissa <sub>square</sub> / mantissa <sub>root</sub> = 0**, and the sum of the two terms (with leasing one) overflows the uint16_t. 
 
