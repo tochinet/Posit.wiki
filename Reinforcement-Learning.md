@@ -18,6 +18,7 @@ In generic RL, the reward function is considered as a short description of the t
 - [Contextual Multi-Armed Bandit Problems in Reinforcement Learning](https://hackernoon.com/contextual-multi-armed-bandit-problems-in-reinforcement-learning), Shkulov, 2023
 - [GenRL easy implementations in Python : Tutorials](https://genrl.readthedocs.io/en/latest/usage/tutorials/index.html)
 - [Bayesian Reinforcement Learning: A Survey](https://arxiv.org/pdf/1609.04436), Mohammad Ghavamzadeh et al., 2016
+- [Fast Approximations of Activation Functions in Deep Neural Networks when using Posit Arithmetic](https://www.mdpi.com/1424-8220/20/5/1515), Marco Cococcioni, Federico Rossi, Emanuele Ruffaldi and Sergio Saponara, in Sensors 2020, 20, 1515; doi:10.3390/s20051515
 - [A survey of inverse reinforcement learning](https://link.springer.com/content/pdf/10.1007/s10462-021-10108-x.pdf), Stephen Adams, Tyler Cody and Peter A. Beling, 2022, Springer, or the [similar article published by Elsevier](https://www.sciencedirect.com/science/article/abs/pii/S0004370221000515), Saurabh Arora and Prashant Doshi, 2021, consider the task of predicting the rewards instead of finding the policy that maximise these. 
 - [RL upside down](https://glouppe.github.io/info8004-advanced-machine-learning/pdf/msabatelli-rl-upsidedown.pdf), Matthia Sabatelli, 2021
   <br/>This presentation focuses on a new way to define rewards. It proposes to _map_ the rewards to the actions instead of predicting them. 
