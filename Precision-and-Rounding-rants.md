@@ -1,6 +1,6 @@
 ## Some rants about the current limitations of the library
 
-The purpose of this page is definitely not to duplicate the _software issues_ here, but rather to illustrate some thoughts and (dis)illusions along my path to a successful library. Of course, your definition of successful may vary. At this moment, it doesn't look like many people are in dire need of Posits on Arduinos...
+The purpose of this page is definitely not to duplicate the [software issues](https://github.com/tochinet/Posit/issues) here, but rather to illustrate some thoughts and (dis)illusions along my path to a successful library. Of course, your definition of successful may vary. At this moment, it doesn't look like many people are in dire need of Posits on Arduinos...
 
 ### Rounding towards zero may not be very appropriate
 I may expand later, but it's probably obvious to you that 10 - 0.001 shouldn't be 9 (or 8). However, as stated in the design goals and non-goals, I don't intend to start bloating the code like suggested in [Posits: The good, the bad and the ugly](https://people.eecs.berkeley.edu/~demmel/ma221_Fall20/Dinechin_etal_2019.pdf). Handling G,R and S bits for all operations is too complex IMHO, but finding a nice compromise is however on the list of wishes. Maybe "rounding up when the next bit after lsb is one" fits the bill, as it is the first candidate that pops to mind. As always, opinions and comments are welcome.
@@ -43,5 +43,7 @@ Finally, I added a special "fractional division" routine that calculates 0.zzz =
 
 ## Ideas for trigonometric functions
 
-I also intend to add at least sin, cos and tan to the library. For "very small numbers", **sin x = x** (or **x - x^3/6**, etc.). Presumably the algorithm could be limited to 45° (PI/4), and be switched  with **cos x = 1 - x^2/2** ? The generic rule is to use [Taylor series](https://en.wikipedia.org/wiki/Taylor_series#Trigonometric_functions), but apparently there are better solutions using [Chebyshev polynomials](https://en.wikipedia.org/wiki/Chebyshev_polynomials) as discussed in the famous [Computer Approximations](https://www.amazon.com/John-F-Hart/dp/0882756427) book of 1968 or 1978, but the book doesn't seem available anymore. To be continued...
+I also added sin, cos, tan and atan to the library, using [Taylor series](https://en.wikipedia.org/wiki/Taylor_series#Trigonometric_functions). For "small numbers", **sin x = x - x^3/6** is a reasonable approximation. At the moment however nothing prevents you to ask for sin(50), which makes no sense in terms of precision. Presumably the algorithm itself should be limited, for example to maximum 45° (PI/4), then be switched  with **y = PI/2 - x ; sin x = cos y = 1 - y^2/2** between 45° and 90° or another similar approach. 
+
+While  are commonly used, better solutions may be found using [Chebyshev polynomials](https://en.wikipedia.org/wiki/Chebyshev_polynomials) as discussed in the famous [Computer Approximations](https://www.amazon.com/John-F-Hart/dp/0882756427) book of 1968 or 1978. Unfortunately, that book seems very very difficult to find. Another thought is that Posit numbers without exponent field (like Posit<8,0>) are actually linear between -1 and +1. This could be used to simplify the calculations. To be continued...
 
