@@ -45,5 +45,9 @@ Finally, I added a special "fractional division" routine that calculates 0.zzz =
 
 I also added sin, cos, tan and atan to the library, using [Taylor series](https://en.wikipedia.org/wiki/Taylor_series#Trigonometric_functions). For "small numbers", **sin x = x - x^3/6** is a reasonable approximation. At the moment however nothing prevents you to ask for sin(50), which makes no sense in terms of precision. Presumably the algorithm itself should be limited, for example to maximum 45° (PI/4), then be switched  with **y = PI/2 - x ; sin x = cos y = 1 - y^2/2** between 45° and 90° or another similar approach. 
 
-While  are commonly used, better solutions may be found using [Chebyshev polynomials](https://en.wikipedia.org/wiki/Chebyshev_polynomials) as discussed in the famous [Computer Approximations](https://www.amazon.com/John-F-Hart/dp/0882756427) book of 1968 or 1978. Unfortunately, that book seems very very difficult to find. Another thought is that Posit numbers without exponent field (like Posit<8,0>) are actually linear between -1 and +1. This could be used to simplify the calculations. To be continued...
+While  are commonly used, better solutions may be found using [Chebyshev polynomials](https://en.wikipedia.org/wiki/Chebyshev_polynomials) as discussed in the famous [Computer Approximations](https://www.amazon.com/John-F-Hart/dp/0882756427) book of 1968 or 1978. Unfortunately, that book seems very very difficult to find. Another thought is that Posit numbers without exponent field (like Posit<8,0>) are actually linear between -1 and +1. This could be used to simplify the calculations. 
+
+Another potential approach is to use [[CORDIC]] algorithms. But it seems more targeted for microcontrollers without HW multiplier.
+
+To be continued...
 
