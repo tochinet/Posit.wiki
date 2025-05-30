@@ -1,0 +1,5 @@
+My Panstamp projects started with an urgency : my heating regulation system BBQ'd. Since that system is quite complex, actually so complex the manufacturer went bankrupt before they could optimize its working, and I didn't want to throw everything overboard, I had to reinvent it.
+
+The very first step was "summer only", meaning it would manage my solar panels to heat the pool and hot water. It was an Arduino nano interfaces with a LM324 (quad op amp) because ... the relays and pumps were driven by a surviving regulator ... using 2 analog 0-10V signals emulating HEX values. I'm not even sure I still have the code.
+
+The second step added the management of the heatpump in winter. This was possible because Daniel, the inventor of Panstamps, made a "Relay board" including 8 relays but also 4 0-10V outputs. Exactly what I needed.
